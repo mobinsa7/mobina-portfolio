@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobina Sabery – Portfolio</title>
+<meta name="description" content="Portfolio of Mobina Sabery, computer engineering student interested in web development and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Vazirmatn:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F9;--surface:#fff;--ink:#1B2433;--muted:#566178;--line:#D9DEE8;--accent:#2F5BEA;--accent-ink:#fff;--warm:#F2B134;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151F;--surface:#18202E;--ink:#E8ECF4;--muted:#9AA6BD;--line:#2A3447;--accent:#7C9BFF;--accent-ink:#10151F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151F;--surface:#18202E;--ink:#E8ECF4;--muted:#9AA6BD;--line:#2A3447;--accent:#7C9BFF;--accent-ink:#10151F;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html[lang=en] [lang=fa],html[lang=fa] [lang=en]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+html[lang=fa] body{font-family:"Vazirmatn","IBM Plex Sans",system-ui,sans-serif;line-height:1.95}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+html[lang=fa] h1,html[lang=fa] h2,html[lang=fa] h3{font-family:"Vazirmatn",sans-serif;letter-spacing:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:58px}
+.brand{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+.nav nav{display:flex;gap:18px;font-size:15px;align-items:center}
+.nav nav a{color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+#lang{font:500 14px inherit;font-family:inherit;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer}
+@media(max-width:760px){.nav nav a{display:none}}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+.hero .sub{font:500 18px "IBM Plex Mono",monospace;color:var(--accent);margin:14px 0 18px}
+html[lang=fa] .hero .sub{font-family:"Vazirmatn",sans-serif}
+.hero .lead{font-size:20px;color:var(--muted);max-width:30em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mono{aspect-ratio:1;max-width:260px;width:100%;justify-self:center;border-radius:28px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 88px "Bricolage Grotesque",sans-serif;position:relative}
+.mono::after{content:"";position:absolute;inset-inline-end:-14px;inset-block-end:-14px;width:64px;height:64px;border-radius:16px;background:var(--warm);z-index:-1}
+@media(max-width:820px){.mono{display:none}}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+.about p{margin:0 0 16px;max-width:42em}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.skills div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skills h3{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.chips.now li{border-style:dashed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{margin:10px 0 0;max-width:44em}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--warm);color:#1B2433;font-size:13px;font-weight:500;margin-inline-end:8px}
+.date{color:var(--muted);font-size:15px}
+.path{border-inline-start:3px solid var(--warm);padding-inline-start:20px;display:grid;gap:22px;max-width:46em}
+.path h3{font-size:20px;margin-bottom:4px}
+.path p{margin:0}
+.contact>p{max-width:36em;color:var(--muted);font-size:19px;margin:0 0 24px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--bg:#F7F8FC;--surface:#E5EAF3;--ink:#20283A;--muted:#4A5670;--line:#CFD7E6;--accent:#243F82;--accent-ink:#fff;--warm:#7899D4;--soft:#6489DC;--navy:#101D2E}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1522;--surface:#14233A;--ink:#E6ECF7;--muted:#A3B1CC;--line:#243653;--accent:#7899D4;--accent-ink:#101D2E}}
+:root[data-theme="dark"]{--bg:#0B1522;--surface:#14233A;--ink:#E6ECF7;--muted:#A3B1CC;--line:#243653;--accent:#7899D4;--accent-ink:#101D2E}
+header.nav{background:var(--navy);border-bottom:1px solid #243653;backdrop-filter:none}
+.brand{color:#fff}.nav nav a{color:#A9B8D6}.nav nav a:hover{color:#fff}
+#lang{border-color:#7899D4;color:#fff}
+.herobg{background:var(--navy);position:relative;overflow:hidden}
+.herobg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,153,212,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(120,153,212,.13) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 72% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 72% 45%,#000 15%,transparent 75%)}
+.hero{position:relative;padding:88px 24px 80px}
+.hero h1{color:#fff}.hero .sub{color:#7899D4}.hero .lead{color:#C5D0E6}
+.hero .btn{border-color:#7899D4;color:#fff}.hero .btn.primary{background:#7899D4;border-color:#7899D4;color:#101D2E}
+.art{width:100%;max-width:400px;height:auto;justify-self:center}
+@media(max-width:820px){.art{max-width:220px;justify-self:start}}
+@media(prefers-reduced-motion:no-preference){.art .pulse{animation:pl 3.2s ease-in-out infinite}@keyframes pl{50%{opacity:.3}}}
+section h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--warm);margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--soft)}
+.skills div{background:var(--surface)}.chips li{background:var(--bg);border-color:var(--line)}
+.tag{background:var(--warm);color:#101D2E}
+.path{border-inline-start-color:var(--warm)}
+section#contact{background:var(--navy);color:#fff;border-top:0}
+section#contact .contact>p{color:#C5D0E6}
+section#contact .btn{border-color:#7899D4;color:#fff}
+section#contact .btn.primary{background:#7899D4;border-color:#7899D4;color:#101D2E}
+footer{background:#0B1522;color:#8FA0BF;border-top:0}
+@media(prefers-reduced-motion:no-preference){.art .spin{transform-origin:160px 160px;animation:sp 48s linear infinite}.art .fl{animation:fl 6s ease-in-out infinite}.art .d2{animation-delay:-2s}.art .d3{animation-delay:-4s}.art .d4{animation-delay:-1s}@keyframes sp{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-8px)}}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top"><span lang="en">Mobina Sabery</span><span lang="fa">مبینا صابری</span></a>
+<nav aria-label="Main">
+<a href="#about"><span lang="en">About</span><span lang="fa">درباره من</span></a>
+<a href="#skills"><span lang="en">Skills</span><span lang="fa">مهارت‌ها</span></a>
+<a href="#projects"><span lang="en">Projects</span><span lang="fa">پروژه‌ها</span></a>
+<a href="#experience"><span lang="en">Experience</span><span lang="fa">تجربیات</span></a>
+<a href="#career"><span lang="en">Career</span><span lang="fa">مسیر حرفه‌ای</span></a>
+<a href="#contact"><span lang="en">Contact</span><span lang="fa">تماس</span></a>
+<button id="lang" type="button" aria-label="Switch language / تغییر زبان">فارسی</button>
+</nav>
+</div></header>
+
+<main id="top">
+<div class="herobg"><div class="wrap hero">
+<div>
+<h1><span lang="en">Mobina Sabery</span><span lang="fa">مبینا صابری</span></h1>
+<p class="sub"><span lang="en">Computer Engineering · Software · AI</span><span lang="fa">مهندسی کامپیوتر · نرم‌افزار · هوش مصنوعی</span></p>
+<p class="lead" lang="en">Computer Engineering student, Web Development &amp; AI enthusiast.</p>
+<p class="lead" lang="fa">دانشجوی مهندسی کامپیوتر، علاقه‌مند به توسعه وب و هوش مصنوعی.</p>
+<div class="btns">
+<a class="btn primary" href="#projects"><span lang="en">Projects</span><span lang="fa">پروژه‌ها</span></a>
+<a class="btn" href="#contact"><span lang="en">Contact</span><span lang="fa">تماس</span></a>
+</div>
+</div>
+<svg class="art" viewBox="0 0 320 320" fill="none" aria-hidden="true"><defs><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6489DC" stop-opacity=".5"/><stop offset="1" stop-color="#6489DC" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="160" r="156" fill="url(#gl)"/><circle cx="160" cy="160" r="140" stroke="#7899D4" stroke-opacity=".25"/><g class="spin"><circle cx="160" cy="160" r="122" stroke="#7899D4" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="160" cy="38" r="5" fill="#fff"/><circle cx="282" cy="160" r="4" fill="#7899D4"/><circle cx="74" cy="74" r="3" fill="#6489DC"/></g><g class="fl"><rect x="12" y="36" width="62" height="36" rx="10" fill="#172A47" stroke="#7899D4" stroke-opacity=".7"/><text x="43" y="59" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#fff">&lt;/&gt;</text></g><g class="fl d2"><rect x="246" y="208" width="62" height="36" rx="10" fill="#172A47" stroke="#7899D4" stroke-opacity=".7"/><text x="277" y="231" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#fff">AI</text></g><g class="fl d4"><rect x="8" y="270" width="62" height="36" rx="10" fill="#172A47" stroke="#7899D4" stroke-opacity=".7"/><text x="39" y="293" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#fff">Py</text></g><g class="fl d3"><rect x="238" y="48" width="62" height="36" rx="10" fill="#172A47" stroke="#7899D4" stroke-opacity=".7"/><text x="269" y="71" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#fff">{ }</text></g><circle cx="160" cy="160" r="96" stroke="#7899D4" stroke-opacity=".45" stroke-dasharray="3 7"/><path d="M160 160L52 92M160 160L270 120M160 160L246 262M160 160L70 246M52 92L70 246M270 120L246 262" stroke="#7899D4" stroke-opacity=".5"/><circle cx="52" cy="92" r="9" fill="#6489DC"/><circle class="pulse" cx="270" cy="120" r="12" fill="#7899D4"/><circle cx="246" cy="262" r="8" fill="#6489DC"/><circle class="pulse" cx="70" cy="246" r="11" fill="#7899D4"/><rect x="118" y="118" width="84" height="84" rx="20" fill="#243F82" stroke="#7899D4" stroke-width="2"/><text x="160" y="175" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="#fff">MS</text></svg>
+</div></div>
+
+<section id="about"><div class="wrap about">
+<h2><span lang="en">About me</span><span lang="fa">درباره من</span></h2>
+<p lang="en">I’m interested in technology, software engineering and artificial intelligence, and areas such as programming, design and research are among my professional interests.</p>
+<p lang="en">As I develop my skills, I consistently take part in research activities, specialized learning and hands-on projects. I also have experience teaching programming and passing knowledge on to others, which has strengthened my ability to communicate and explain concepts.</p>
+<p lang="en">Attention to detail in my tasks and continuous learning are my core values in professional work. I consider effective teamwork, responsibility and attention to the quality of the final output important principles in my work.</p>
+<p lang="en">My goal is to develop my technical abilities, take part in meaningful projects, and turn ideas into practical, innovative solutions.</p>
+<p lang="fa">من علاقه‌مند به فناوری، مهندسی نرم‌افزار و هوش مصنوعی هستم و حوزه‌هایی مانند برنامه‌نویسی، طراحی و تحقیق از زمینه‌های موردعلاقه حرفه‌ای من هستند.</p>
+<p lang="fa">در مسیر توسعه مهارت‌های خود، به‌صورت مستمر در فعالیت‌های پژوهشی، یادگیری تخصصی و انجام پروژه‌های عملی مشارکت دارم. همچنین تجربه تدریس برنامه‌نویسی و انتقال دانش به دیگران را دارم؛ تجربه‌ای که توانایی من در برقراری ارتباط، انتقال مفاهیم را تقویت کرده است.</p>
+<p lang="fa">دقت در انجام وظایف و یادگیری مستمر از ارزش‌های اصلی من در فعالیت‌های حرفه‌ای هستند. همکاری مؤثر در تیم، مسئولیت‌پذیری و توجه به کیفیت خروجی کار را از اصول مهم فعالیت خود می‌دانم.</p>
+<p lang="fa">هدف من توسعه توانایی‌های فنی خودم، مشارکت در پروژه‌های معنادار و تبدیل ایده‌ها به راهکارهای کاربردی و نوآورانه است.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2><span lang="en">Skills</span><span lang="fa">مهارت‌ها</span></h2>
+<div class="skills">
+<div><h3><span lang="en">Proficient</span><span lang="fa">مسلط هستم</span></h3><ul class="chips">
+<li>Python</li><li>C#</li><li>SQL</li><li>HTML / CSS</li>
+<li><span lang="en">Programming Fundamentals</span><span lang="fa">مبانی برنامه‌نویسی</span></li>
+<li><span lang="en">Teaching Programming</span><span lang="fa">تدریس برنامه‌نویسی</span></li></ul></div>
+<div><h3><span lang="en">Currently learning</span><span lang="fa">در حال یادگیری</span></h3><ul class="chips now">
+<li>Django</li><li>LLM APIs</li><li>APIs &amp; HTTP</li>
+<li><span lang="en">AI Agents</span><span lang="fa">ایجنت‌های هوش مصنوعی</span></li>
+<li><span lang="en">Figma &amp; UI/UX Design</span><span lang="fa">Figma و طراحی UI/UX</span></li>
+<li>Git &amp; GitHub</li></ul></div>
+<div><h3><span lang="en">Familiar with</span><span lang="fa">آشنایی دارم</span></h3><ul class="chips">
+<li>C++</li><li>JavaScript</li><li>PostgreSQL</li><li>Linux</li></ul></div>
+</div></div></section>
+
+<section id="projects"><div class="wrap">
+<h2><span lang="en">Projects</span><span lang="fa">پروژه‌ها</span></h2>
+<article class="card">
+<h3>Teacher Assistant</h3>
+<span class="tag"><span lang="en">In development</span><span lang="fa">در حال توسعه</span></span>
+<p lang="en">An AI-based educational assistant that analyzes classroom audio and student interactions to help teachers track academic and behavioral progress and prepare educational reports. I contribute as a member of the development team.</p>
+<p lang="fa">یک دستیار آموزشی مبتنی بر هوش مصنوعی است که با تحلیل صدای کلاس و تعاملات دانش‌آموزان، به معلمان در پیگیری پیشرفت تحصیلی و رفتاری و تهیه گزارش‌های آموزشی کمک می‌کند. من در این پروژه به‌عنوان عضو تیم توسعه مشارکت دارم.</p>
+</article>
+<article class="card">
+<h3>Consultant Reservation App</h3>
+<span class="tag"><span lang="en">In development</span><span lang="fa">در حال توسعه</span></span>
+<p lang="en">A web-based system for managing and booking counseling sessions in educational environments. It lets students see counselors’ available times and book appointments, and it is designed to simplify scheduling and session management. As a member of the development team, I contribute to implementing different parts of the project.</p>
+<p lang="fa">سامانه‌ای تحت وب برای مدیریت و رزرو جلسات مشاوره در محیط‌های آموزشی است که به دانش‌آموزان امکان می‌دهد زمان‌های در دسترس مشاوران را مشاهده و نوبت رزرو کنند. این پروژه با هدف ساده‌سازی فرایند نوبت‌دهی و مدیریت جلسات طراحی شده است. من به‌عنوان عضو تیم توسعه، در پیاده‌سازی بخش‌های مختلف پروژه مشارکت دارم.</p>
+</article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2><span lang="en">Experience</span><span lang="fa">تجربیات</span></h2>
+<article class="card">
+<h3><span lang="en">Programming Instructor</span><span lang="fa">مدرس برنامه‌نویسی</span></h3>
+<div class="date"><span lang="en">Jun 2026 – Sep 2026</span><span lang="fa">تیر تا شهریور ۱۴۰۵</span></div>
+<p lang="en">Taught programming to children and teenagers at an educational institute. Covered Python from beginner to advanced topics, designed hands-on exercises, and taught object-oriented programming concepts and databases. Guided students in building practical projects and prepared them for programming competitions.</p>
+<p lang="fa">فعالیت در زمینه آموزش برنامه‌نویسی به کودکان و نوجوانان در محیط آموزشگاهی. تدریس مباحث مقدماتی تا پیشرفته Python، طراحی تمرین‌های عملی، آموزش مفاهیم برنامه‌نویسی شی‌گرا و پایگاه داده و راهنمایی هنرجویان در پیاده‌سازی پروژه‌های کاربردی و آمادگی برای مسابقات برنامه‌نویسی.</p>
+</article>
+</div></section>
+
+<section id="career"><div class="wrap">
+<h2><span lang="en">Career Path</span><span lang="fa">مسیر حرفه‌ای</span></h2>
+<div class="path">
+<div><h3><span lang="en">Next year</span><span lang="fa">یک سال آینده</span></h3>
+<p lang="en">My focus is on building and completing projects, making progress and learning skills in specialized fields, and taking part in a variety of activities.</p>
+<p lang="fa">تمرکز من روی ساخت و انجام پروژه‌ها، پیشرفت و مهارت‌آموزی در حوزه‌های تخصصی و مشارکت در فعالیت‌های مختلف است.</p></div>
+<div><h3><span lang="en">Long-term goal</span><span lang="fa">هدف بلندمدت</span></h3>
+<p lang="en">To work professionally in computer engineering and AI, and to take part in designing and developing technology-driven products and systems. I’m also interested in pursuing higher education, working in international environments, and collaborating with technology companies.</p>
+<p lang="fa">فعالیت حرفه‌ای در حوزه مهندسی کامپیوتر، هوش مصنوعی و مشارکت در طراحی و توسعه محصولات و سیستم‌های فناوری‌محور. همچنین به ادامه تحصیل در مقاطع بالاتر، فعالیت در محیط‌های بین‌المللی و همکاری با شرکت‌های فناوری علاقه‌مندم.</p></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap contact">
+<h2><span lang="en">Contact</span><span lang="fa">تماس</span></h2>
+<p lang="en">If you’d like to collaborate or talk, I’d be happy to hear from you.</p>
+<p lang="fa">اگر مایل به همکاری یا گفتگو هستید، خوشحال می‌شوم با من در تماس باشید.</p>
+<div class="btns">
+<a class="btn primary" href="mailto:mobinasabery2005@gmail.com">mobinasabery2005@gmail.com</a>
+<a class="btn" href="https://github.com/mobinsa7" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/mobina-sabery-a53852440/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 <span lang="en">Mobina Sabery</span><span lang="fa">مبینا صابری</span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('lang');
+  function set(l){
+    root.lang=l;root.dir=l==='fa'?'rtl':'ltr';
+    btn.textContent=l==='fa'?'English':'فارسی';
+    document.title=l==='fa'?'مبینا صابری – نمونه‌کار':'Mobina Sabery – Portfolio';
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').slice(0,2)==='fa'?'fa':'en'));
+  btn.addEventListener('click',function(){set(root.lang==='fa'?'en':'fa')});
+})();
+</script>
+</body>
+</html>
